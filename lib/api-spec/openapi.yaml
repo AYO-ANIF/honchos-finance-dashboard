@@ -1,0 +1,729 @@
+openapi: 3.1.0
+info:
+  title: Api
+  version: 0.1.0
+  description: Finance Tracker API
+servers:
+  - url: /api
+    description: Base API path
+tags:
+  - name: health
+    description: Health operations
+  - name: income
+    description: Income entries
+  - name: expenses
+    description: Expense entries
+  - name: supplementary
+    description: Supplementary spending
+  - name: savings
+    description: Savings & investments
+  - name: summary
+    description: Dashboard summaries
+paths:
+  /healthz:
+    get:
+      operationId: healthCheck
+      tags: [health]
+      summary: Health check
+      responses:
+        "200":
+          description: Healthy
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/HealthStatus"
+
+  /income:
+    get:
+      operationId: listIncome
+      tags: [income]
+      summary: List income entries
+      parameters:
+        - name: month
+          in: query
+          schema:
+            type: ["string", "null"]
+          description: "Filter by month in YYYY-MM format"
+        - name: year
+          in: query
+          schema:
+            type: ["string", "null"]
+          description: "Filter by year e.g. 2026"
+      responses:
+        "200":
+          description: List of income entries
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: "#/components/schemas/IncomeEntry"
+    post:
+      operationId: createIncome
+      tags: [income]
+      summary: Create income entry
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/IncomeInput"
+      responses:
+        "201":
+          description: Created
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/IncomeEntry"
+
+  /income/{id}:
+    patch:
+      operationId: updateIncome
+      tags: [income]
+      summary: Update income entry
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema:
+            type: integer
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/IncomeUpdate"
+      responses:
+        "200":
+          description: Updated
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/IncomeEntry"
+        "404":
+          description: Not found
+    delete:
+      operationId: deleteIncome
+      tags: [income]
+      summary: Delete income entry
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema:
+            type: integer
+      responses:
+        "204":
+          description: Deleted
+        "404":
+          description: Not found
+
+  /expenses:
+    get:
+      operationId: listExpenses
+      tags: [expenses]
+      summary: List expense entries
+      parameters:
+        - name: month
+          in: query
+          schema:
+            type: ["string", "null"]
+          description: "Filter by month in YYYY-MM format"
+        - name: year
+          in: query
+          schema:
+            type: ["string", "null"]
+          description: "Filter by year e.g. 2026"
+        - name: category
+          in: query
+          schema:
+            type: ["string", "null"]
+          description: "Filter by category"
+        - name: expenseType
+          in: query
+          schema:
+            type: ["string", "null"]
+          description: "Filter by type: fixed or variable"
+      responses:
+        "200":
+          description: List of expense entries
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: "#/components/schemas/ExpenseEntry"
+    post:
+      operationId: createExpense
+      tags: [expenses]
+      summary: Create expense entry
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/ExpenseInput"
+      responses:
+        "201":
+          description: Created
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ExpenseEntry"
+
+  /expenses/{id}:
+    patch:
+      operationId: updateExpense
+      tags: [expenses]
+      summary: Update expense entry
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema:
+            type: integer
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/ExpenseUpdate"
+      responses:
+        "200":
+          description: Updated
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ExpenseEntry"
+        "404":
+          description: Not found
+    delete:
+      operationId: deleteExpense
+      tags: [expenses]
+      summary: Delete expense entry
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema:
+            type: integer
+      responses:
+        "204":
+          description: Deleted
+        "404":
+          description: Not found
+
+  /supplementary:
+    get:
+      operationId: listSupplementary
+      tags: [supplementary]
+      summary: List supplementary spending entries
+      parameters:
+        - name: year
+          in: query
+          schema:
+            type: ["string", "null"]
+          description: "Filter by year e.g. 2026"
+      responses:
+        "200":
+          description: List of supplementary spending entries
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: "#/components/schemas/SupplementaryEntry"
+    post:
+      operationId: createSupplementary
+      tags: [supplementary]
+      summary: Create supplementary spending entry
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/SupplementaryInput"
+      responses:
+        "201":
+          description: Created
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/SupplementaryEntry"
+
+  /supplementary/{id}:
+    patch:
+      operationId: updateSupplementary
+      tags: [supplementary]
+      summary: Update supplementary spending entry
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema:
+            type: integer
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/SupplementaryUpdate"
+      responses:
+        "200":
+          description: Updated
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/SupplementaryEntry"
+        "404":
+          description: Not found
+    delete:
+      operationId: deleteSupplementary
+      tags: [supplementary]
+      summary: Delete supplementary spending entry
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema:
+            type: integer
+      responses:
+        "204":
+          description: Deleted
+        "404":
+          description: Not found
+
+  /savings:
+    get:
+      operationId: listSavings
+      tags: [savings]
+      summary: List savings entries
+      parameters:
+        - name: month
+          in: query
+          schema:
+            type: ["string", "null"]
+          description: "Filter by month in YYYY-MM format"
+        - name: year
+          in: query
+          schema:
+            type: ["string", "null"]
+          description: "Filter by year e.g. 2026"
+        - name: investmentType
+          in: query
+          schema:
+            type: ["string", "null"]
+          description: "Filter by investment type"
+      responses:
+        "200":
+          description: List of savings entries
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: "#/components/schemas/SavingsEntry"
+    post:
+      operationId: createSavings
+      tags: [savings]
+      summary: Create savings entry
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/SavingsInput"
+      responses:
+        "201":
+          description: Created
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/SavingsEntry"
+
+  /savings/{id}:
+    patch:
+      operationId: updateSavings
+      tags: [savings]
+      summary: Update savings entry
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema:
+            type: integer
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/SavingsUpdate"
+      responses:
+        "200":
+          description: Updated
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/SavingsEntry"
+        "404":
+          description: Not found
+    delete:
+      operationId: deleteSavings
+      tags: [savings]
+      summary: Delete savings entry
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema:
+            type: integer
+      responses:
+        "204":
+          description: Deleted
+        "404":
+          description: Not found
+
+  /summary/monthly:
+    get:
+      operationId: getMonthlySummary
+      tags: [summary]
+      summary: Get monthly financial summary
+      parameters:
+        - name: month
+          in: query
+          required: true
+          schema:
+            type: string
+          description: "Month in YYYY-MM format"
+      responses:
+        "200":
+          description: Monthly summary
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/MonthlySummary"
+
+  /summary/category-breakdown:
+    get:
+      operationId: getCategoryBreakdown
+      tags: [summary]
+      summary: Get expense breakdown by category for a month
+      parameters:
+        - name: month
+          in: query
+          required: true
+          schema:
+            type: string
+          description: "Month in YYYY-MM format"
+      responses:
+        "200":
+          description: Category breakdown
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: "#/components/schemas/CategoryTotal"
+
+  /summary/monthly-trend:
+    get:
+      operationId: getMonthlyTrend
+      tags: [summary]
+      summary: Get monthly trend for the past 12 months
+      responses:
+        "200":
+          description: Monthly trend data
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: "#/components/schemas/MonthlyTrendPoint"
+
+  /summary/expense-type-breakdown:
+    get:
+      operationId: getExpenseTypeBreakdown
+      tags: [summary]
+      summary: Get expense breakdown by type (fixed vs variable) for a month
+      parameters:
+        - name: month
+          in: query
+          required: true
+          schema:
+            type: string
+          description: "Month in YYYY-MM format"
+      responses:
+        "200":
+          description: Expense type breakdown
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ExpenseTypeBreakdown"
+
+components:
+  schemas:
+    HealthStatus:
+      type: object
+      properties:
+        status:
+          type: string
+      required:
+        - status
+
+    IncomeEntry:
+      type: object
+      required: [id, date, amount, source, description, createdAt]
+      properties:
+        id:
+          type: integer
+        date:
+          type: string
+          description: "Date in YYYY-MM-DD format"
+        amount:
+          type: number
+        source:
+          type: string
+          description: "Income source category e.g. Salary, Freelance, Dividends"
+        description:
+          type: string
+        createdAt:
+          type: string
+
+    IncomeInput:
+      type: object
+      required: [date, amount, source, description]
+      properties:
+        date:
+          type: string
+        amount:
+          type: number
+        source:
+          type: string
+        description:
+          type: string
+
+    IncomeUpdate:
+      type: object
+      properties:
+        date:
+          type: string
+        amount:
+          type: number
+        source:
+          type: string
+        description:
+          type: string
+
+    ExpenseEntry:
+      type: object
+      required: [id, date, amount, category, description, expenseType, createdAt]
+      properties:
+        id:
+          type: integer
+        date:
+          type: string
+          description: "Date in YYYY-MM-DD format"
+        amount:
+          type: number
+        category:
+          type: string
+          description: "Expense category e.g. Housing, Food, Transport"
+        description:
+          type: string
+        expenseType:
+          type: string
+          description: "fixed or variable"
+        createdAt:
+          type: string
+
+    ExpenseInput:
+      type: object
+      required: [date, amount, category, description, expenseType]
+      properties:
+        date:
+          type: string
+        amount:
+          type: number
+        category:
+          type: string
+        description:
+          type: string
+        expenseType:
+          type: string
+          description: "fixed or variable"
+
+    ExpenseUpdate:
+      type: object
+      properties:
+        date:
+          type: string
+        amount:
+          type: number
+        category:
+          type: string
+        description:
+          type: string
+        expenseType:
+          type: string
+
+    SupplementaryEntry:
+      type: object
+      required: [id, date, amount, description, fundedBy, createdAt]
+      properties:
+        id:
+          type: integer
+        date:
+          type: string
+          description: "Date in YYYY-MM-DD format"
+        amount:
+          type: number
+        description:
+          type: string
+        fundedBy:
+          type: string
+          description: "Funding source e.g. Savings, Bonus"
+        notes:
+          type: ["string", "null"]
+        createdAt:
+          type: string
+
+    SupplementaryInput:
+      type: object
+      required: [date, amount, description, fundedBy]
+      properties:
+        date:
+          type: string
+        amount:
+          type: number
+        description:
+          type: string
+        fundedBy:
+          type: string
+        notes:
+          type: string
+
+    SupplementaryUpdate:
+      type: object
+      properties:
+        date:
+          type: string
+        amount:
+          type: number
+        description:
+          type: string
+        fundedBy:
+          type: string
+        notes:
+          type: string
+
+    SavingsEntry:
+      type: object
+      required: [id, date, amount, investmentType, description, createdAt]
+      properties:
+        id:
+          type: integer
+        date:
+          type: string
+          description: "Date in YYYY-MM-DD format"
+        amount:
+          type: number
+        investmentType:
+          type: string
+          description: "piggyVest | stocks | moneyMarketFund | treasuryBills | equityMutualFund | dollarMutualFund"
+        description:
+          type: string
+        notes:
+          type: ["string", "null"]
+        createdAt:
+          type: string
+
+    SavingsInput:
+      type: object
+      required: [date, amount, investmentType, description]
+      properties:
+        date:
+          type: string
+        amount:
+          type: number
+        investmentType:
+          type: string
+        description:
+          type: string
+        notes:
+          type: string
+
+    SavingsUpdate:
+      type: object
+      properties:
+        date:
+          type: string
+        amount:
+          type: number
+        investmentType:
+          type: string
+        description:
+          type: string
+        notes:
+          type: string
+
+    MonthlySummary:
+      type: object
+      required: [month, totalIncome, totalExpenses, totalSupplementary, netSavings, savingsRate]
+      properties:
+        month:
+          type: string
+        totalIncome:
+          type: number
+        totalExpenses:
+          type: number
+        totalSupplementary:
+          type: number
+        netSavings:
+          type: number
+        savingsRate:
+          type: number
+          description: "Savings as percentage of income"
+
+    CategoryTotal:
+      type: object
+      required: [category, total, count]
+      properties:
+        category:
+          type: string
+        total:
+          type: number
+        count:
+          type: integer
+
+    ExpenseTypeBreakdown:
+      type: object
+      required: [fixed, variable, fixedTotal, variableTotal]
+      properties:
+        fixed:
+          type: array
+          items:
+            $ref: "#/components/schemas/CategoryTotal"
+        variable:
+          type: array
+          items:
+            $ref: "#/components/schemas/CategoryTotal"
+        fixedTotal:
+          type: number
+        variableTotal:
+          type: number
+
+    MonthlyTrendPoint:
+      type: object
+      required: [month, income, expenses, supplementary, savings]
+      properties:
+        month:
+          type: string
+          description: "YYYY-MM"
+        income:
+          type: number
+        expenses:
+          type: number
+        supplementary:
+          type: number
+        savings:
+          type: number
